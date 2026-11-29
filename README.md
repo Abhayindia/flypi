@@ -1,4 +1,4 @@
-3# flypi
+# flypi
 
 **Fly ArduPilot and PX4 drones from a Raspberry Pi with a few lines of Python.**
 
