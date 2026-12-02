@@ -47,7 +47,21 @@ class Position:
 
 @dataclass(frozen=True)
 class Velocity:
-    """Velocity in the local North-East-Down frame, in m/s."""
+    """Velocity in the local North-East-Down frame, in m/s.
+
+    Attributes:
+        north: Velocity towards north, in m/s. Positive is north.
+        east: Velocity towards east, in m/s. Positive is east.
+        down: Velocity downwards, in m/s. The frame is NED, so positive means
+            descending and negative means climbing.
+        groundspeed: Speed over the ground, in m/s.
+        airspeed: Speed through the air, in m/s.
+        climb_rate: Rate of climb, in m/s. Unlike ``down``, positive means
+            climbing.
+
+    ``north``, ``east`` and ``down`` come from ``GLOBAL_POSITION_INT``;
+    ``groundspeed``, ``airspeed`` and ``climb_rate`` come from ``VFR_HUD``.
+    """
 
     north: float | None = None
     east: float | None = None
@@ -59,7 +73,18 @@ class Velocity:
 
 @dataclass(frozen=True)
 class Attitude:
-    """Vehicle attitude in degrees."""
+    """Vehicle attitude in degrees.
+
+    Attributes:
+        roll: Roll in degrees, from -180 to 180. Positive is right wing down.
+        pitch: Pitch in degrees, normally from -90 to 90. Positive is nose up.
+        yaw: Heading in degrees, from 0 up to but not including 360. 0 is
+            north and the angle grows clockwise, so 90 is east.
+
+    The signs follow the aerospace convention the autopilot uses. The values
+    come from ``ATTITUDE`` and are converted from radians to degrees; only
+    ``yaw`` is wrapped to 0..360, ``roll`` and ``pitch`` are passed through.
+    """
 
     roll: float | None = None
     pitch: float | None = None
