@@ -182,6 +182,22 @@ def test_chunked_statustext_is_reassembled(fly):
     assert drone.status_messages == [first + " check failed"]
 
 
+def test_statustext_does_not_join_separate_messages_with_the_same_id(fly):
+    drone, _ = fly()
+    with drone._cond:
+        drone._handle_statustext(SimpleNamespace(text="a" * 50, id=7, chunk_seq=0))
+        drone._handle_statustext(SimpleNamespace(text="new message", id=7, chunk_seq=0))
+    assert drone.status_messages == ["new message"]
+
+
+def test_statustext_does_not_log_a_message_with_a_missing_chunk(fly):
+    drone, _ = fly()
+    with drone._cond:
+        drone._handle_statustext(SimpleNamespace(text="a" * 50, id=7, chunk_seq=0))
+        drone._handle_statustext(SimpleNamespace(text="end", id=7, chunk_seq=2))
+    assert drone.status_messages == []
+
+
 # ---------------------------------------------------- lost links, no hanging
 
 
