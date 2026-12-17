@@ -195,9 +195,7 @@ def test_statustext_ignores_a_duplicate_chunk(fly):
     parts = ["a" * 50, "b" * 50, "end"]
     with drone._cond:
         for seq in (0, 1, 1, 2):
-            drone._handle_statustext(
-                SimpleNamespace(text=parts[seq], id=7, chunk_seq=seq)
-            )
+            drone._handle_statustext(SimpleNamespace(text=parts[seq], id=7, chunk_seq=seq))
     assert drone.status_messages == ["".join(parts)]
 
 
