@@ -190,6 +190,17 @@ def test_statustext_does_not_join_separate_messages_with_the_same_id(fly):
     assert drone.status_messages == ["new message"]
 
 
+def test_statustext_ignores_a_duplicate_chunk(fly):
+    drone, _ = fly()
+    parts = ["a" * 50, "b" * 50, "end"]
+    with drone._cond:
+        for seq in (0, 1, 1, 2):
+            drone._handle_statustext(
+                SimpleNamespace(text=parts[seq], id=7, chunk_seq=seq)
+            )
+    assert drone.status_messages == ["".join(parts)]
+
+
 def test_statustext_does_not_log_a_message_with_a_missing_chunk(fly):
     drone, _ = fly()
     with drone._cond:
